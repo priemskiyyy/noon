@@ -1,0 +1,15 @@
+{
+  "name": "noon-everywhere-tests",
+  "private": true,
+  "type": "module",
+  "description": "The check for places without files and without a test runner: a phone, a Worker, a browser.",
+  "exports": {
+    ".": "./src/check.ts"
+  },
+  "scripts": {
+    "lint:typescript": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@priemskiyyy/noon": "workspace:*"
+  }
+}
