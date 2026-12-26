@@ -1,0 +1,20 @@
+{
+  "name": "noon-bundled-tests",
+  "version": "0.0.0",
+  "private": true,
+  "description": "A library with Noon inside, as docs/libraries.md describes it.",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "lint:typescript": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@priemskiyyy/noon": "workspace:*"
+  }
+}
