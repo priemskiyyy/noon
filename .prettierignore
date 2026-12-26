@@ -1,0 +1,9 @@
+pnpm-lock.yaml
+dist
+node_modules
+.idea
+.artifacts
+docs/.vitepress/cache
+
+# Written by tools/oracle.
+*.rows.json
