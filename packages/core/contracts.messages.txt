@@ -1,0 +1,102 @@
+src/contracts/noon.contracts.ts
+  no unit
+    TS2345 Argument of type '"5"' is not assignable to parameter of type '`${number}ms` | `${number}s` | `${number}m` | `${number}h` | `${number}d`'.
+  no such unit
+    TS2345 Argument of type '"1w"' is not assignable to parameter of type '`${number}ms` | `${number}s` | `${number}m` | `${number}h` | `${number}d`'.
+  a number does not say its unit
+    TS2345 Argument of type '5000' is not assignable to parameter of type '`${number}ms` | `${number}s` | `${number}m` | `${number}h` | `${number}d`'.
+  any text is not checked
+    TS2345 Argument of type 'string' is not assignable to parameter of type '`${number}ms` | `${number}s` | `${number}m` | `${number}h` | `${number}d`'.
+  two digits
+    TS2345 Argument of type '"9:00"' is not assignable to parameter of type '"00:00" | "00:01" | "00:02" | "00:03" | "00: ...  "23:48" | "23:49" | "23:50" | "23:51" | "23:52" | "23:53" | "23:54" | "23:55" | "23:56" | "23:57" | "23:58" | "23:59"'.
+  no such hour
+    TS2345 Argument of type '"24:00"' is not assignable to parameter of type '"00:00" | "00:01" | "00:02" | "00:03" | "00 ...  "23:48" | "23:49" | "23:50" | "23:51" | "23:52" | "23:53" | "23:54" | "23:55" | "23:56" | "23:57" | "23:58" | "23:59"'.
+  no such minute
+    TS2345 Argument of type '"09:60"' is not assignable to parameter of type '"00:00" | "00:01" | "00:02" | "00:03" | "00 ...  "23:48" | "23:49" | "23:50" | "23:51" | "23:52" | "23:53" | "23:54" | "23:55" | "23:56" | "23:57" | "23:58" | "23:59"'.
+  no such weekday
+    TS2322 Type '"mon"' is not assignable to type 'Weekday | Weekday[]'.
+  one weekday of a list is wrong
+    TS2322 Type '("mittwoch" | "monday")[]' is not assignable to type 'Weekday | Weekday[]'.
+      Type '"mittwoch"' is not assignable to type 'Weekday'.
+  weekdays that may be missing would be every day
+    TS2322 Type 'Weekday[] | undefined' is not assignable to type 'Weekday | Weekday[]'.
+      Type 'undefined' is not assignable to type 'Weekday | Weekday[]'.
+  options without a weekday
+    TS2345 Argument of type '{}' is not assignable to parameter of type '{ on: Weekday | Weekday[]; }'.
+      Property 'on' is missing in type '{}' but required in type '{ on: Weekday | Weekday[]; }'.
+  it is on, not at
+    TS2353 Object literal may only specify known properties, and 'at' does not exist in type '{ on: Weekday | Weekday[]; }'.
+  two digits
+    TS2345 Argument of type '"2026-1-05"' is not assignable to parameter of type '`${number}-01-01` | `${number}-01-03` | ...  `${number}-12-26` | `${number}-12-27` | `${number}-12-28` | `${number}-12-29` | `${number}-12-30` | `${number}-12-31`'.
+  no such month
+    TS2345 Argument of type '"2026-13-05"' is not assignable to parameter of type '`${number}-01-01` | `${number}-01-03`  ...  `${number}-12-26` | `${number}-12-27` | `${number}-12-28` | `${number}-12-29` | `${number}-12-30` | `${number}-12-31`'.
+  no such day in any month
+    TS2345 Argument of type '"2026-12-32"' is not assignable to parameter of type '`${number}-01-01` | `${number}-01-03`  ...  `${number}-12-26` | `${number}-12-27` | `${number}-12-28` | `${number}-12-29` | `${number}-12-30` | `${number}-12-31`'.
+  day and time are not mixed up
+    TS2345 Argument of type '"09:00"' is not assignable to parameter of type '`${number}-01-01` | `${number}-01-03` | `${ ...  `${number}-12-26` | `${number}-12-27` | `${number}-12-28` | `${number}-12-29` | `${number}-12-30` | `${number}-12-31`'.
+  it is until, not to
+    TS2353 Object literal may only specify known properties, and 'to' does not exist in type '{ from: "00:00" | "00:01" | ... 3:48" | "23:49" | "23:50" | "23:51" | "23:52" | "23:53" | "23:54" | "23:55" | "23:56" | "23:57" | "23:58" | "23:59"; }'.
+  quiet hours have an end
+    TS2345 Argument of type '{ from: "22:00"; }' is not assignable to parameter of type '{ from: "00:00" | "00:01" | "00: ... 3:48" | "23:49" | "23:50" | "23:51" | "23:52" | "23:53" | "23:54" | "23:55" | "23:56" | "23:57" | "23:58" | "23:59"; }'.
+      Property 'until' is missing in type '{ from: "22:00"; }' but required in type '{ from: "00:00" | "00:01" | "00 ... 3:48" | "23:49" | "23:50" | "23:51" | "23:52" | "23:53" | "23:54" | "23:55" | "23:56" | "23:57" | "23:58" | "23:59"; }'.
+  it may be null
+    TS2531 Object is possibly 'null'.
+  a last visit or null, never undefined
+    TS2345 Argument of type 'undefined' is not assignable to parameter of type 'Visit | null'.
+  the day alone is not enough, a flight would break the streak
+    TS2345 Argument of type '{ day: "2026-12-24"; }' is not assignable to parameter of type 'Visit'.
+      Property 'zone' is missing in type '{ day: "2026-12-24"; }' but required in type 'Visit'.
+  days are there only when some were missed
+    TS2339 Property 'days' does not exist on type 'Seen'.
+      Property 'days' does not exist on type '{ kind: "again" | "first" | "next"; visit: Visit; }'.
+  a moment is no day
+    TS2345 Argument of type 'Date' is not assignable to parameter of type '`${number}-01-01` | `${number}-01-03` | `${num ...  `${number}-12-26` | `${number}-12-27` | `${number}-12-28` | `${number}-12-29` | `${number}-12-30` | `${number}-12-31`'.
+  the place is not a day
+    TS2345 Argument of type '"Europe/Berlin"' is not assignable to parameter of type '`${number}-01-01` | `${number}-01-0 ...  `${number}-12-26` | `${number}-12-27` | `${number}-12-28` | `${number}-12-29` | `${number}-12-30` | `${number}-12-31`'.
+  a moment as text is not read
+    TS2345 Argument of type 'string' is not assignable to parameter of type 'number | Date'.
+  a person without a zone would get the time of the server
+    TS2769 No overload matches this call.
+      Type 'undefined' is not assignable to type 'string'.
+  a clock gives a number
+    TS2769 No overload matches this call.
+      Type 'Date' is not assignable to type 'number'.
+  the result of a check is no zone
+    TS2769 No overload matches this call.
+      Argument of type 'boolean' is not assignable to parameter of type 'string'.
+src/contracts/testing.contracts.ts
+  no such question
+    TS2353 Object literal may only specify known properties, and 'tomorrow' does not exist in type 'Yours<unknown>'.
+  a day is a text
+    TS2322 Type '({ now }: { zone: string; now: Date; }) => Date' is not assignable to type 'Answerer<"today">'.
+      Type 'Date' is not assignable to type 'string | Promise<string>'.
+  a moment is no text
+    TS2322 Type '({ now }: { zone: string; now: Date; clock: "00:00" | "00:01" | "00:02" | "00:03" | "00:04" | "00:05" |  ... | "23:54" | "23:55" | "23:56" | "23:57" | "23:58" | "23:59"; }) => string' is not assignable to type 'Answerer<"next">'.
+      Type 'string' is not assignable to type 'number | Date | Promise<number | Date>'.
+  it is called clock
+    TS2339 Property 'time' does not exist on type '{ zone: string; now: Date; clock: "00:00" | "00:01" | "00:02" | "00:03 ... 3:48" | "23:49" | "23:50" | "23:51" | "23:52" | "23:53" | "23:54" | "23:55" | "23:56" | "23:57" | "23:58" | "23:59"; }'.
+  yes or no, and not until when
+    TS2322 Type '({ now }: { zone: string; now: Date; from: "00:00" | "00:01" | "00:02" | "00:03" | "00:04" | "00:05" | " ...  "23:54" | "23:55" | "23:56" | "23:57" | "23:58" | "23:59"; }) => Date' is not assignable to type 'Answerer<"isQuiet">'.
+      Type 'Date' is not assignable to type 'boolean | Promise<boolean>'.
+  a streak says how to count
+    TS2741 Property 'count' is missing in type '{ visit: (last: Kept | null, { now }: { now: Date; }) => Kept; }' but required in type 'Streak<Kept>'.
+  the count gets what the visit keeps
+    TS2322 Type '(kept: string) => number' is not assignable to type '(kept: Kept) => number'.
+      Type 'Kept' is not assignable to type 'string'.
+  a count is a number
+    TS2322 Type 'string' is not assignable to type 'number'.
+  nobody can say what is kept, so its type has to stand somewhere
+    TS18046 'kept' is of type 'unknown'.
+  only stress has a seed
+    TS2353 Object literal may only specify known properties, and 'seed' does not exist in type 'AttackOptions'.
+  a number of runs
+    TS2322 Type 'string' is not assignable to type 'number'.
+  a year is a number
+    TS2345 Argument of type 'string' is not assignable to parameter of type 'number'.
+  a traveller starts somewhere
+    TS2345 Argument of type '{ day: "2026-12-25"; clock: "22:00"; }' is not assignable to parameter of type '{ zone: stri ... 3:48" | "23:49" | "23:50" | "23:51" | "23:52" | "23:53" | "23:54" | "23:55" | "23:56" | "23:57" | "23:58" | "23:59"; }'.
+      Property 'zone' is missing in type '{ day: "2026-12-25"; clock: "22:00"; }' but required in type '{ zone: stri ... 3:48" | "23:49" | "23:50" | "23:51" | "23:52" | "23:53" | "23:54" | "23:55" | "23:56" | "23:57" | "23:58" | "23:59"; }'.
+  a flight takes its time
+    TS2554 Expected 2 arguments, but got 1.
+  nobody goes back in time
+    TS2345 Argument of type '-1' is not assignable to parameter of type '`${number}ms` | `${number}s` | `${number}m` | `${number}h` | `${number}d`'.
