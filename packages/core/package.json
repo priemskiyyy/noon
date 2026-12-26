@@ -1,0 +1,60 @@
+{
+  "name": "@priemskiyyy/noon",
+  "version": "0.1.0",
+  "description": "A person's day: what day it is there, when it is 9:00, whether it is quiet and until when, and whether a day was missed.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/priemskiyyy/noon.git",
+    "directory": "packages/core"
+  },
+  "bugs": {
+    "url": "https://github.com/priemskiyyy/noon/issues"
+  },
+  "homepage": "https://github.com/priemskiyyy/noon",
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "skills",
+    "README.md",
+    "LICENSE"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./testing": {
+      "types": "./dist/testing.d.ts",
+      "import": "./dist/testing.js",
+      "default": "./dist/testing.js"
+    }
+  },
+  "scripts": {
+    "build": "tsdown",
+    "lint:typescript": "tsc --noEmit && tsc --noEmit -p tsconfig.bare.json && ../../tools/typescript-7/node_modules/.bin/tsc --noEmit && ../../tools/typescript-7/node_modules/.bin/tsc --noEmit --exactOptionalPropertyTypes false"
+  },
+  "keywords": [
+    "timezone",
+    "time-zone",
+    "day",
+    "streak",
+    "quiet-hours",
+    "dst",
+    "duration",
+    "ms",
+    "react-native",
+    "expo",
+    "cloudflare-workers",
+    "typescript",
+    "noon",
+    "tanstack-intent"
+  ]
+}
