@@ -82,7 +82,7 @@ const createFilter = (by) => {
   return [file, "--testNamePattern", `^${words.join(" (?:> )?")}$`];
 };
 
-const runTests = (copy, filter = []) =>
+const runVitest = (copy, options) =>
   new Promise((resolve) => {
     execFile(
       process.execPath,
@@ -91,8 +91,7 @@ const runTests = (copy, filter = []) =>
         "run",
         "--root",
         copy,
-        "--bail=1",
-        ...filter,
+        ...options,
       ],
       {
         cwd: copy,
@@ -140,6 +139,17 @@ const runContracts = (copy) =>
       },
     );
   });
+
+/** Stops at the first one that fails. When two fail at the same moment, Vitest names neither, and then all of them have to run. */
+const runTests = async (copy, filter = []) => {
+  const quick = await runVitest(copy, ["--bail=1", ...filter]);
+
+  if (quick.status !== "broken") {
+    return quick;
+  }
+
+  return runVitest(copy, filter);
+};
 
 const findWhoNotices = async (copy, { name, by = noticed[name] }) => {
   if (by !== undefined) {
