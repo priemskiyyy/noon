@@ -1,0 +1,14 @@
+    android 30, counted in 281.9 s
+    this device is in Europe/Berlin, and has a process
+ok  day, as Python counts it: 1000 asked, 0 wrong
+ok  at, as Python counts it: 2000 asked, 0 wrong
+ok  next, as Python counts it: 1000 asked, 0 wrong
+ok  quiet, as Python counts it: 1000 asked, 0 wrong
+ok  the rules of one version: 167 asked, all as in 2020b, 2020c, 2020d, 2020e, 2021a
+ok  today on this device: 7008 asked, 0 wrong
+ok  the next 00:00 on this device: 1402 asked, 0 wrong
+ok  the next 02:30 on this device: 1402 asked, 0 wrong
+ok  the next 09:00 on this device: 1402 asked, 0 wrong
+ok  names of zones: 8 asked, 0 wrong
+ok  weekdays: 2 asked, 0 wrong
+    "europe/berlin" in small letters is known

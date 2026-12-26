@@ -1,0 +1,23 @@
+The check, in an app that was started a second before the zone changed from UTC to St. John's:
+
+    android 34, counted in 1044.9 s
+    this device is in America/St_Johns, and has a process
+ok  day, as Python counts it: 1000 asked, 0 wrong
+ok  at, as Python counts it: 2000 asked, 0 wrong
+ok  next, as Python counts it: 1000 asked, 0 wrong
+ok  quiet, as Python counts it: 1000 asked, 0 wrong
+ok  the rules of one version: 167 asked, all as in 2023a, 2023c, 2023d, 2024a, 2024b, 2025a, 2025b, 2025c, 2026a, 2026b
+NO  today on this device: 7008 asked, 978 wrong. 1735171803805 is 2024-12-25, and it says 2024-12-26 | 1735261803805 is 2024-12-26, and it says 2024-12-27 | 1735351803805 is 2024-12-27, and it says 2024-12-28
+NO  the next 00:00 on this device: 1402 asked, 1402 wrong. 1735153803805 is 1735183800000, and it says 1735171200000 | 1735243803805 is 1735270200000, and it says 1735257600000 | 1735333803805 is 1735356600000, and it says 1735344000000
+NO  the next 02:30 on this device: 1402 asked, 1402 wrong. 1735153803805 is 1735192800000, and it says 1735180200000 | 1735243803805 is 1735279200000, and it says 1735266600000 | 1735333803805 is 1735365600000, and it says 1735353000000
+NO  the next 09:00 on this device: 1402 asked, 1402 wrong. 1735153803805 is 1735216200000, and it says 1735203600000 | 1735243803805 is 1735302600000, and it says 1735290000000 | 1735333803805 is 1735389000000, and it says 1735376400000
+ok  names of zones: 8 asked, 0 wrong
+ok  weekdays: 2 asked, 0 wrong
+    "europe/berlin" in small letters is known
+
+Another app that says every five seconds what it knows. Started in UTC, then the phone goes to Tokyo, then the app is started again, and once more in Los Angeles. A line stands here when something changed:
+
+probe start: offset 0, summer 0, hours 19, noon 2026-12-25 2026-12-26T09:00:00.000Z, Intl Etc/UTC 19:39:13, 2026-12-25T19:39:13.261Z
+probe tick: offset 0, summer 0, hours 19, noon 2026-12-25 2026-12-26T09:00:00.000Z, Intl Asia/Tokyo 04:39:55, 2026-12-25T19:39:55.585Z
+probe start: offset -540, summer -540, hours 4, noon 2026-12-26 2026-12-26T00:00:00.000Z, Intl Asia/Tokyo 04:41:46, 2026-12-25T19:41:46.171Z
+probe start: offset 480, summer 420, hours 11, noon 2026-12-25 2026-12-26T17:00:00.000Z, Intl America/Los_Angeles 11:43:26, 2026-12-25T19:43:26.717Z

@@ -1,0 +1,14 @@
+    android 30, counted in 331.8 s
+    this device is in Etc/UTC, and has a process
+NO  day, as Python counts it: 1000 asked, 47 wrong. day Europe/Kyiv 1662981805780 throws RangeError: "Europe/Kyiv" is not a time zone. Write it like "Europe/Berlin". | day Europe/Kyiv 1815635421698 throws RangeError: "Europe/Kyiv" is not a time zone. Write it like "Europe/Berlin". | day Europe/Kyiv 1403350529716 throws RangeError: "Europe/Kyiv" is not a time zone. Write it like "Europe/Berlin".
+NO  at, as Python counts it: 2000 asked, 141 wrong. at Europe/Kyiv 2015-03-28 00:00 throws RangeError: "Europe/Kyiv" is not a time zone. Write it like "Europe/Berlin". | at Europe/Kyiv 2012-10-28 13:12 throws RangeError: "Europe/Kyiv" is not a time zone. Write it like "Europe/Berlin". | at Europe/Kyiv 2013-02-04 23:59 throws RangeError: "Europe/Kyiv" is not a time zone. Write it like "Europe/Berlin".
+NO  next, as Python counts it: 1000 asked, 71 wrong. next Europe/Kyiv 1743327180000 23:54 throws RangeError: "Europe/Kyiv" is not a time zone. Write it like "Europe/Berlin". | next Europe/Kyiv 1319993700000 02:31 throws RangeError: "Europe/Kyiv" is not a time zone. Write it like "Europe/Berlin". | next Europe/Kyiv 1798587660000 00:24 throws RangeError: "Europe/Kyiv" is not a time zone. Write it like "Europe/Berlin".
+NO  quiet, as Python counts it: 1000 asked, 58 wrong. quiet Europe/Kyiv 1583726880000 01:58 14:50 throws RangeError: "Europe/Kyiv" is not a time zone. Write it like "Europe/Berlin". | quiet Europe/Kyiv 1269740400000 00:08 02:16 throws RangeError: "Europe/Kyiv" is not a time zone. Write it like "Europe/Berlin". | quiet Europe/Kyiv 1648381200000 13:13 15:03 throws RangeError: "Europe/Kyiv" is not a time zone. Write it like "Europe/Berlin".
+ok  the rules of one version: 167 asked, all as in 2020b, 2020c, 2020d, 2020e, 2021a
+ok  today on this device: 7008 asked, 0 wrong
+ok  the next 00:00 on this device: 1402 asked, 0 wrong
+ok  the next 02:30 on this device: 1402 asked, 0 wrong
+ok  the next 09:00 on this device: 1402 asked, 0 wrong
+NO  names of zones: 8 asked, 1 wrong. Europe/Kyiv is known, and it says not known
+ok  weekdays: 2 asked, 0 wrong
+    "europe/berlin" in small letters is known

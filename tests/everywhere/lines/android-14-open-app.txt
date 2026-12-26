@@ -1,0 +1,21 @@
+An app that stayed open while the zone of the phone changed twice: Android 14, an emulator, React Native 0.88, 2026-12-25.
+It wrote the first lines every 5 seconds, and only those that differ from the one before are here. Then it ran the check, without a new start.
+
+Intl says Etc/UTC, Date is 0 minutes behind UTC, noon().today() is 2026-12-25, noon("Etc/UTC").today() is 2026-12-25, next 09:00 is 2026-12-26T09:00:00.000Z
+Intl says Pacific/Kiritimati, Date is 0 minutes behind UTC, noon().today() is 2026-12-26, noon("Pacific/Kiritimati").today() is 2026-12-26, next 09:00 is 2026-12-26T19:00:00.000Z
+Intl says America/St_Johns, Date is 0 minutes behind UTC, noon().today() is 2026-12-25, noon("America/St_Johns").today() is 2026-12-25, next 09:00 is 2026-12-26T12:30:00.000Z
+    this device is in America/St_Johns, and has a process
+ok  day, as Python counts it: 1000 asked, 0 wrong
+ok  at, as Python counts it: 2000 asked, 0 wrong
+ok  next, as Python counts it: 1000 asked, 0 wrong
+ok  quiet, as Python counts it: 1000 asked, 0 wrong
+ok  the rules of one version: 167 asked, all as in 2023a, 2023c, 2023d, 2024a, 2024b, 2025a, 2025b, 2025c, 2026a, 2026b
+ok  today on this device: 1402 asked, 0 wrong
+ok  a visit on this device: 1402 asked, 0 wrong
+ok  the next 00:00 on this device: 1402 asked, 0 wrong
+ok  the next 02:30 on this device: 1402 asked, 0 wrong
+ok  the next 09:00 on this device: 1402 asked, 0 wrong
+    Date is in another zone than Intl, so nobody asked for this device without Intl. Start the app again, and this check with it
+ok  names of zones: 8 asked, 0 wrong
+ok  weekdays: 2 asked, 0 wrong
+    "europe/berlin" in small letters is known
