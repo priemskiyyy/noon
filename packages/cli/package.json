@@ -1,0 +1,50 @@
+{
+  "name": "@priemskiyyy/noon-cli",
+  "version": "0.1.0",
+  "description": "The noon command: asks your own code for the nights that break dates, shows when the clocks of a zone change, and says whether this machine knows the rules of today.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/priemskiyyy/noon.git",
+    "directory": "packages/cli"
+  },
+  "bugs": {
+    "url": "https://github.com/priemskiyyy/noon/issues"
+  },
+  "homepage": "https://github.com/priemskiyyy/noon",
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "bin": {
+    "noon": "./dist/noon.js"
+  },
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "lint:typescript": "tsc --noEmit && ../../tools/typescript-7/node_modules/.bin/tsc --noEmit && ../../tools/typescript-7/node_modules/.bin/tsc --noEmit --exactOptionalPropertyTypes false"
+  },
+  "peerDependencies": {
+    "@priemskiyyy/noon": ">=0.1.0 <0.2"
+  },
+  "devDependencies": {
+    "@priemskiyyy/noon": "workspace:*"
+  },
+  "keywords": [
+    "timezone",
+    "time-zone",
+    "dst",
+    "stress-testing",
+    "testing",
+    "cli",
+    "typescript",
+    "noon"
+  ]
+}
