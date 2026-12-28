@@ -2,8 +2,6 @@
 
 The `noon` command. It asks your own code for the nights and the flights that break dates, shows when the clocks change somewhere, and says whether a machine knows the time zones as they are today.
 
-> Not published yet.
-
 ```sh
 pnpm add -D @priemskiyyy/noon @priemskiyyy/noon-cli
 ```

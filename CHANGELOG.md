@@ -1,6 +1,6 @@
 # Changelog
 
-## @priemskiyyy/noon 0.1.0 - Unreleased
+## @priemskiyyy/noon 0.1.0 - 2026-12-28
 
 The first version.
 
@@ -8,6 +8,6 @@ The first version.
 - `days`, `is` and `ms`, and the types `Clock`, `Day`, `Duration`, `Place`, `Seen`, `Visit` and `Weekday`.
 - `/testing`: `attack`, `stress`, `nights` and `createTraveller`.
 
-## @priemskiyyy/noon-cli 0.1.0 - Unreleased
+## @priemskiyyy/noon-cli 0.1.0 - 2026-12-28
 
 The first version of the `noon` command: `attack`, `stress`, `nights`, `at` and `doctor`.

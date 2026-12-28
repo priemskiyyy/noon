@@ -2,7 +2,7 @@
 
 **A person's day.** What day it is for them, when it is 9:00 there, whether it is quiet now and until when, and whether they missed a day. And one way to write a duration: `"5s"`.
 
-> Not published yet. It agrees with Python on 73,000 questions in Node, and on 5,000 of them in Chrome, in a Cloudflare Worker and on an Android emulator. **Nobody has seen it on a real phone.** [What was checked, and what was not](docs/verification.md).
+> It agrees with Python on 73,000 questions in Node, and on 5,000 of them in Chrome, in a Cloudflare Worker and on an Android emulator. **Nobody has seen it on a real phone.** [What was checked, and what was not](docs/verification.md).
 
 A day is not 24 hours, and yours is not theirs. Twice a year a night is an hour longer or shorter, and code that adds up milliseconds wakes somebody at 7:00. A flight to Tokyo takes a day off the calendar, and a streak of 120 days with it. Noon is the small part of dates that is about people, and nothing else.
 
