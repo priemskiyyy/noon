@@ -6,7 +6,7 @@
 
 A day is not 24 hours, and yours is not theirs. Twice a year a night is an hour longer or shorter, and code that adds up milliseconds wakes somebody at 7:00. A flight to Tokyo takes a day off the calendar, and a streak of 120 days with it. Noon is the small part of dates that is about people, and nothing else.
 
-Once it is published:
+Install it:
 
 ```sh
 pnpm add @priemskiyyy/noon

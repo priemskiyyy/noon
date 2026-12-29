@@ -5,7 +5,7 @@ description: "Install Noon, ask for a place, and give it a clock of your own in 
 
 # Getting started
 
-Once it is published:
+Install it:
 
 ```sh
 pnpm add @priemskiyyy/noon
