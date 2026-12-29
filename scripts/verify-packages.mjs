@@ -305,6 +305,10 @@ const verifyBundled = (tarball) => {
   const files = packed.files.map((file) => file.path);
 
   assert(files.includes("dist/noon/utils/ms.js"));
+  assert(
+    files.includes("dist/noon/LICENSE"),
+    "Noon lies inside without its license",
+  );
   assert(files.includes("dist/noon/types/Place.d.ts"));
 
   for (const file of files) {

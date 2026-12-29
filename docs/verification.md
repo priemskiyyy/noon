@@ -40,7 +40,7 @@ Two things are left out of the second list, because Python here counts minutes a
 
 ## Sizes
 
-Minified and with gzip: 1.9 KB for everything, 0.4 KB for `ms` with `is.duration`, and 0.4 KB for `ms`. `pnpm test:package` measures it with tsdown, and fails when it grows.
+Minified and with gzip: 1.9 KB for everything, 0.4 KB for `ms` with `is.duration`, and 0.4 KB for `ms`. `pnpm test:package` measures it with tsdown, and fails when it grows. Everything means that each check is called by its name. Whoever hands on `is` as a whole gets 2.1 KB, measured once with 2,096 bytes.
 
 ## Phones
 
@@ -58,7 +58,7 @@ Minified and with gzip: 1.9 KB for everything, 0.4 KB for `ms` with `is.duration
 | Another version of iOS                 |            | Nobody has tried                                                                                                                                                                                                                                                                                                                                                                         |
 | iOS, a simulator                       |            | Nobody has tried. It needs a Mac                                                                                                                                                                                                                                                                                                                                                         |
 
-All were release builds with Hermes. The Galaxy took 30 seconds for all of it, and the iPhone 3. How long an emulator took says nothing: it had no hardware to help it.
+All were release builds with Hermes. The Galaxy took 30 seconds for all of it, and the iPhone 3. Both were asked again on the same day, after `is` became a module. They gave the same lines, with 0 wrong. How long an emulator took says nothing: it had no hardware to help it.
 
 ## What we know, and leave
 
