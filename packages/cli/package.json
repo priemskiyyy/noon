@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/noon-cli",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "The noon command: asks your own code for the nights that break dates, shows when the clocks of a zone change, and says whether this machine knows the rules of today.",
   "type": "module",
   "license": "MIT",

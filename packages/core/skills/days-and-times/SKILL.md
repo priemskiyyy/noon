@@ -5,7 +5,7 @@ metadata:
   purpose: "Teach that a day, a time and a duration are Noon and showing a date is not, what an app keeps, and that attack runs over date code in the tests."
   type: core
   library: "@priemskiyyy/noon"
-  library_version: "0.1.0"
+  library_version: "0.1.1"
 sources:
   - src/types/Moment.ts
   - src/types/Place.ts
