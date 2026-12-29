@@ -7,7 +7,7 @@ description: "A person's day: what day it is there, when it is 9:00, whether it 
 
 **A person's day.** What day it is for them, when it is 9:00 there, whether it is quiet now and until when, and whether they missed a day. And one way to write a duration: `"5s"`.
 
-> Not seen on a real phone. [What was checked](./verification.md).
+> Seen on a real Android phone and a real iPhone, and on neither during a flight. [What was checked](./verification.md).
 
 ```ts
 import { ms, noon } from "@priemskiyyy/noon";
