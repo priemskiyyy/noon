@@ -46,6 +46,8 @@ berlin.next("11:00"); // 2026-12-26T10:00:00.000Z
 
 A job that runs at 9:00 and asks for the next 9:00 gets tomorrow, so it does not run twice.
 
+Where 02:30 comes twice in a night, `next` gives the first one, and whoever asks between the two gets the next day, so that nothing is done twice.
+
 **For a job that repeats, ask again each time.** Never add 24 hours to the last run: twice a year that is an hour off.
 
 ## The nights when the clocks change
