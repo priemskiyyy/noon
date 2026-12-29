@@ -17,7 +17,7 @@ Noon is a `devDependency`, and nothing else:
 pnpm add -D @priemskiyyy/noon
 ```
 
-tsdown bundles whatever is no `dependency` and no `peerDependency`, the types too, so it works with nothing more. Two settings make it better. One fails the build when any other package gets in. The other gives the files short names, where `unbundle: true` keeps one file for each module:
+tsdown bundles whatever is no `dependency` and no `peerDependency`, the types too, so it works with nothing more. Three settings make it better. One fails the build when any other package gets in. One takes the license of Noon along, because MIT asks for it in every copy. The last one gives the files short names, where `unbundle: true` keeps one file for each module:
 
 ```ts
 // tsdown.config.ts
@@ -28,6 +28,8 @@ export default {
   unbundle: true,
   // Any other package that gets in would be a mistake, and fails the build.
   deps: { onlyBundle: ["@priemskiyyy/noon"] },
+  // Its license has to go along with every copy.
+  copy: [{ from: "node_modules/@priemskiyyy/noon/LICENSE", to: "dist/noon" }],
   outputOptions: {
     // Without this it would lie in `dist/node_modules/.pnpm/@priemskiyyy_noon@0.1.0/node_modules/…`.
     entryFileNames: ({ name }: { name: string }) =>
@@ -38,7 +40,7 @@ export default {
 
 [The whole file](https://github.com/priemskiyyy/noon/blob/main/tests/bundled/tsdown.config.ts) is in the tests. A small library is built with it, packed, and installed where there is no Noon. Then an app compiles against it and runs.
 
-Without the second one the paths are long, and they have the version in them, so they change with each update.
+Without the last one the paths are long, and they have the version in them, so they change with each update.
 
 **Look into your package once:** `npm pack`, and no file in it may import `@priemskiyyy/noon`, neither the code nor a `.d.ts`.
 
