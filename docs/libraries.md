@@ -74,9 +74,9 @@ import type { Moment } from "@priemskiyyy/noon";
 export type { Moment };
 
 export const createTimer = ({ at }: { at: Moment }) => {
-  const time = new Date(at).getTime();
+  const time = at instanceof Date ? at.getTime() : at;
 
-  if (Number.isNaN(time)) {
+  if (!Number.isFinite(time)) {
     throw new TypeError(
       'createTimer: "at" is no moment. Give a Date, or milliseconds as from Date.now().',
     );
@@ -86,7 +86,7 @@ export const createTimer = ({ at }: { at: Moment }) => {
 };
 ```
 
-Noon has no function for this, because `new Date(at).getTime()` reads both, and gives `NaN` for what is none.
+Noon has no function for this, because one line reads both. Do not take `new Date(at).getTime()` for it: code without types may give a `null`, which that reads as 1970, and `"5"` as a day in 2001. A timer for such a moment fires at once.
 
 ## What stays yours
 
