@@ -41,7 +41,7 @@ Only `noon().visit()` refuses it, because it keeps the name of the zone. `noon()
 React Native has two engines, and `Intl` in them is not the same everywhere.
 
 - **Without a zone, Noon asks `Intl` where the phone is, each time.** Where `Intl` is missing, or does not know, it asks `Date`. Only `visit` needs `Intl`, for the names of the zones and the days there.
-- **With a zone it needs `Intl.DateTimeFormat` with `formatToParts`.** Hermes has that on Android, where it was run on Android 11 and 14. On iOS nobody has run it yet. [What was checked](./verification.md#phones).
+- **With a zone it needs `Intl.DateTimeFormat` with `formatToParts`.** Hermes has that on Android, where it was run on Android 11, 14 and 15, and on iOS, where it was run on 18.3. [What was checked](./verification.md#phones).
 - **Keep names of zones as they are.** `"europe/berlin"` in small letters is known in most places, and maybe not in all.
 
 ### After a flight, `Date` is in the old zone
