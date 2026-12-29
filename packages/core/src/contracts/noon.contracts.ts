@@ -1,5 +1,13 @@
 import { days, is, ms, noon } from "src/index";
-import type { Clock, Day, Duration, Seen, Visit, Weekday } from "src/index";
+import type {
+  Clock,
+  Day,
+  Duration,
+  Moment,
+  Seen,
+  Visit,
+  Weekday,
+} from "src/index";
 
 declare const text: string;
 declare const maybe: string | undefined;
@@ -14,6 +22,7 @@ const fifteen: Duration = "0.25h";
 const morning: Clock = "09:30";
 const christmas: Day = "2026-12-25";
 const friday: Weekday = "friday";
+const moments: Moment[] = [new Date(), Date.now()];
 
 ms("5s");
 ms("1.5h");
@@ -26,6 +35,7 @@ berlin.next("00:00", { on: ["monday", "friday"] });
 berlin.at("2026-12-25", "09:00");
 berlin.day(new Date());
 berlin.day(Date.now());
+moments.map(berlin.day);
 berlin.visit(last);
 berlin.visit(null);
 noon().today();
@@ -146,6 +156,12 @@ days.between("Europe/Berlin", "2026-12-25");
 
 // @ts-expect-error a moment as text is not read
 berlin.day("2026-12-25T09:00:00Z");
+
+// @ts-expect-error a day is no moment, because it begins at another one everywhere
+export const begin: Moment = christmas;
+
+// @ts-expect-error a moment that may be missing
+export const never: Moment = null;
 
 // @ts-expect-error a person without a zone would get the time of the server
 noon(maybe);

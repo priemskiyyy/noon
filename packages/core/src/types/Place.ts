@@ -1,5 +1,6 @@
 import type { Clock } from "src/types/Clock";
 import type { Day } from "src/types/Day";
+import type { Moment } from "src/types/Moment";
 import type { Seen } from "src/types/Seen";
 import type { Visit } from "src/types/Visit";
 import type { Weekday } from "src/types/Weekday";
@@ -10,7 +11,7 @@ export type Place = {
   today: () => Day;
 
   /** The day that it is there at another moment. */
-  day: (moment: Date | number) => Day;
+  day: (moment: Moment) => Day;
 
   /**
    * When it is this time there, on this day. Where the clocks skip the time, that is the first moment after it, and where it comes twice, the first one.

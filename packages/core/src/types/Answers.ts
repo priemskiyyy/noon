@@ -1,9 +1,11 @@
+import type { Moment } from "src/types/Moment";
+
 /** What each of the `Questions` is answered with. */
 export type Answers = {
   today: string;
-  at: Date | number;
-  next: Date | number;
-  nextOn: Date | number;
+  at: Moment;
+  next: Moment;
+  nextOn: Moment;
   isQuiet: boolean;
-  quiet: Date | number | null;
+  quiet: Moment | null;
 };

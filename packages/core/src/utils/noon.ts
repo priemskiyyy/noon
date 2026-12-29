@@ -1,5 +1,6 @@
 import type { Clock } from "src/types/Clock";
 import type { Day } from "src/types/Day";
+import type { Moment } from "src/types/Moment";
 import type { NoonOptions } from "src/types/NoonOptions";
 import type { Place } from "src/types/Place";
 import type { Wall } from "src/types/Wall";
@@ -43,8 +44,7 @@ export function noon(
   const getHere = () => named ?? getDeviceWall();
   const readNow = () => readMoment(now());
 
-  const getDay = (moment: Date | number) =>
-    toDay(getHere()(readMoment(moment)));
+  const getDay = (moment: Moment) => toDay(getHere()(readMoment(moment)));
 
   const getFirst = (wall: Wall, day: Day, clock: Clock) =>
     Math.min(...findMoments(wall, getStart(day) + getTime(clock)));

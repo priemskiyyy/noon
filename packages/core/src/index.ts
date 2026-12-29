@@ -1,6 +1,7 @@
 export type { Clock } from "src/types/Clock";
 export type { Day } from "src/types/Day";
 export type { Duration } from "src/types/Duration";
+export type { Moment } from "src/types/Moment";
 export type { Place } from "src/types/Place";
 export type { Seen } from "src/types/Seen";
 export type { Visit } from "src/types/Visit";
