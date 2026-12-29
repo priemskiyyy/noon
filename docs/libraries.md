@@ -63,8 +63,33 @@ export const createPoller = ({ every }: { every: Duration }) => {
 
 Export `Duration` under your own name. It is a plain string, so the one of another library fits, and nobody has to import both.
 
+## An option that is a moment
+
+`Moment` is a `Date` or milliseconds. It is only a type, so it adds nothing to your package:
+
+```ts
+// src/createTimer.ts
+import type { Moment } from "@priemskiyyy/noon";
+
+export type { Moment };
+
+export const createTimer = ({ at }: { at: Moment }) => {
+  const time = new Date(at).getTime();
+
+  if (Number.isNaN(time)) {
+    throw new TypeError(
+      'createTimer: "at" is no moment. Give a Date, or milliseconds as from Date.now().',
+    );
+  }
+
+  return { at: time };
+};
+```
+
+Noon has no function for this, because `new Date(at).getTime()` reads both, and gives `NaN` for what is none.
+
 ## What stays yours
 
-- **Limits.** `setTimeout` fires at once when it is longer than 24 days. `ms` gives the number and does not know what you do with it.
+- **Limits.** `setTimeout` fires at once when it is longer than 24 days. `ms` gives the number and does not know what you do with it. How early or late a moment may be is yours as well.
 - **What zero means.** `"0s"` is a duration.
 - **Below zero.** `"-5s"` compiles, because TypeScript cannot refuse it. `is.duration` and `ms` do.

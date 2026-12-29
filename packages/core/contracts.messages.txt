@@ -54,7 +54,11 @@ src/contracts/noon.contracts.ts
   the place is not a day
     TS2345 Argument of type '"Europe/Berlin"' is not assignable to parameter of type '`${number}-01-01` | `${number}-01-0 ...  `${number}-12-26` | `${number}-12-27` | `${number}-12-28` | `${number}-12-29` | `${number}-12-30` | `${number}-12-31`'.
   a moment as text is not read
-    TS2345 Argument of type 'string' is not assignable to parameter of type 'number | Date'.
+    TS2345 Argument of type 'string' is not assignable to parameter of type 'Moment'.
+  a day is no moment, because it begins at another one everywhere
+    TS2322 Type '`${number}-12-25`' is not assignable to type 'Moment'.
+  a moment that may be missing
+    TS2322 Type 'null' is not assignable to type 'Moment'.
   a person without a zone would get the time of the server
     TS2769 No overload matches this call.
       Type 'undefined' is not assignable to type 'string'.
@@ -72,7 +76,7 @@ src/contracts/testing.contracts.ts
       Type 'Date' is not assignable to type 'string | Promise<string>'.
   a moment is no text
     TS2322 Type '({ now }: { zone: string; now: Date; clock: "00:00" | "00:01" | "00:02" | "00:03" | "00:04" | "00:05" |  ... | "23:54" | "23:55" | "23:56" | "23:57" | "23:58" | "23:59"; }) => string' is not assignable to type 'Answerer<"next">'.
-      Type 'string' is not assignable to type 'number | Date | Promise<number | Date>'.
+      Type 'string' is not assignable to type 'Moment | Promise<Moment>'.
   it is called clock
     TS2339 Property 'time' does not exist on type '{ zone: string; now: Date; clock: "00:00" | "00:01" | "00:02" | "00:03 ... 3:48" | "23:49" | "23:50" | "23:51" | "23:52" | "23:53" | "23:54" | "23:55" | "23:56" | "23:57" | "23:58" | "23:59"; }'.
   yes or no, and not until when

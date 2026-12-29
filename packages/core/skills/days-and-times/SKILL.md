@@ -7,6 +7,7 @@ metadata:
   library: "@priemskiyyy/noon"
   library_version: "0.1.0"
 sources:
+  - src/types/Moment.ts
   - src/types/Place.ts
   - src/types/Seen.ts
   - src/utils/noon.ts
@@ -32,7 +33,7 @@ requires: []
 - **Keep `{ day, zone }` of a visit,** never the day alone, and keep `seen.visit` every time, also after `again`.
 - **Text from elsewhere goes through `is`** before it is used: `is.zone`, `is.day`, `is.clock`, `is.weekday`, `is.duration`. Never write `as Clock` or `as Day`.
 - A duration is `"5s"`, never `5000`. Take a `Duration`, and turn it into milliseconds at the very end with `ms`.
-- Moments are `Date`. Days, times and zones are plain strings, and go into columns of the type `text`. `time` and `date` change them.
+- Moments are `Date`, and `Moment` is the type of a parameter that takes milliseconds too. Days, times and zones are plain strings, and go into columns of the type `text`. `time` and `date` change them.
 - A reminder keeps the moment of `next()`, is sent when that has come, and asks again from now. `next(clock) <= now` is never true.
 - `quiet` gives `null` or the moment at which it ends. Wait for that moment, and do not ask every minute.
 - In a test, give `noon(zone, { now })` a clock. Never mock Noon.

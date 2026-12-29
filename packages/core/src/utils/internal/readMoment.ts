@@ -1,3 +1,4 @@
+import type { Moment } from "src/types/Moment";
 import { refuse } from "src/utils/internal/refuse";
 
 // The years that a day can have. `Date.UTC` takes the year 50 for 1950.
@@ -5,7 +6,7 @@ const FIRST = Date.UTC(1000, 0);
 const LAST = Date.UTC(10_000, 0) - 1;
 
 /** In whole milliseconds. A date that is none would answer something further down, so it is refused here. */
-export const readMoment = (given: Date | number | null) => {
+export const readMoment = (given: Moment | null) => {
   // Code without types may give the `null` of a database.
   const value =
     given !== null && typeof given === "object" ? given.getTime() : given;

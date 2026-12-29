@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### @priemskiyyy/noon
+
+- New: the type `Moment`, a `Date` or milliseconds. It is what `day` takes, and a library can take the same.
+
 ## @priemskiyyy/noon 0.1.0 - 2026-12-28
 
 The first version.

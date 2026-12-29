@@ -22,6 +22,8 @@ berlin.day(new Date("2026-12-31T23:30:00Z")); // "2027-01-01"
 berlin.at("2026-12-26", "09:00"); // 2026-12-26T08:00:00.000Z
 ```
 
+`day` takes a `Date` or the milliseconds of `Date.now()`. The type for either is `Moment`, and a function of your own can take one, too.
+
 A day begins at `berlin.at("2026-12-26", "00:00")`, and ends when the next one begins. So today is over at `berlin.at(days.add(berlin.today(), 1), "00:00")`.
 
 ## The next time
