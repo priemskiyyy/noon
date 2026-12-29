@@ -10,6 +10,7 @@ const eslint = new ESLint();
 const core = "packages/core/src/lint-probe.ts";
 const test = "packages/core/src/lint-probe.test.ts";
 const contract = "packages/core/src/lint-probe.contracts.ts";
+const is = "packages/core/src/utils/is.ts";
 
 const shipped = [core];
 
@@ -182,6 +183,9 @@ const overrides = [
     ],
   ]),
   [test, "export { value } from 'src/value';", syntax, "entry points"],
+  [is, "export { value } from 'src/value';", syntax, "entry points"],
+  [is, "export const value = 1 as number;", syntax, "Narrow, annotate"],
+  [is, "export const value = import('node:fs');", syntax, "depends on nothing"],
   [contract, "export const value = 1 as number;", syntax, "Narrow, annotate"],
   [
     contract,
@@ -216,6 +220,7 @@ const accepted = [
     "export const value = (present: boolean) => {\n  if (present) {\n    return 1;\n  }\n\n  return 0;\n};\n",
   ],
   ["packages/core/src/index.ts", "export { value } from 'src/value';"],
+  [is, "export const one = 1;\nexport const two = 2;"],
 ];
 
 const lint = async (file, code) => {

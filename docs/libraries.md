@@ -5,7 +5,9 @@ description: "How a library bundles Noon, so that whoever installs it needs no N
 
 # Inside a library
 
-A library that wants `"5s"` and not `5000` does not need another dependency for it. It bundles Noon when it is built. That costs 0.4 KB for `ms`, 0.9 KB for `ms` and `is`, and 1.9 KB for everything, minified and with gzip.
+A library that wants `"5s"` and not `5000` does not need another dependency for it. It bundles Noon when it is built. That costs 0.4 KB for `ms`, no more than that with `is.duration` beside it, and 1.9 KB for everything, minified and with gzip.
+
+Call a check as `is.duration(x)`. Then tsdown, Rolldown and Rollup take only this one. After `const { duration } = is` Rolldown takes all of them. esbuild always does, so there `ms` with `is.duration` is 1.1 KB.
 
 ## How it is set up
 

@@ -6,7 +6,7 @@ import type { Answerer } from "src/types/Answerer";
 import type { AttackOptions } from "src/types/AttackOptions";
 import type { Mistake } from "src/types/internal/Mistake";
 import type { Questions } from "src/types/Questions";
-import { is } from "src/utils/is";
+import * as is from "src/utils/is";
 
 /** Asks one question. `null` is a right answer. */
 export const ask = async <Target extends keyof Questions>(

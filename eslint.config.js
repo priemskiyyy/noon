@@ -110,6 +110,8 @@ const foreign = (allowed, message) => ({
   message,
 });
 
+const independent = foreign("^src\\u002F", "The core depends on nothing.");
+
 const entries = ["**/src/index.ts", "packages/core/src/testing.ts"];
 
 // What never ships: it may use the packages that a real app uses.
@@ -215,8 +217,15 @@ export default tseslint.config(
         ...restrictions,
         reexport,
         oneExport,
-        foreign("^src\\u002F", "The core depends on nothing."),
+        independent,
       ],
+    },
+  },
+  {
+    // This file is `is`. As one object, all of its checks would ship with each of them.
+    files: ["packages/core/src/utils/is.ts"],
+    rules: {
+      "no-restricted-syntax": ["error", ...restrictions, reexport, independent],
     },
   },
   {

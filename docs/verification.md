@@ -40,7 +40,7 @@ Two things are left out of the second list, because Python here counts minutes a
 
 ## Sizes
 
-Minified and with gzip: 1.9 KB for everything, 0.9 KB for `ms` and `is`, and 0.4 KB for `ms`. `pnpm test:package` measures it, and fails when it grows.
+Minified and with gzip: 1.9 KB for everything, 0.4 KB for `ms` with `is.duration`, and 0.4 KB for `ms`. `pnpm test:package` measures it with tsdown, and fails when it grows.
 
 ## Phones
 

@@ -1,6 +1,6 @@
 import type { Yours } from "src/types/Yours";
 import { days } from "src/utils/days";
-import { is } from "src/utils/is";
+import * as is from "src/utils/is";
 
 type Kept = { day: string; count: number };
 

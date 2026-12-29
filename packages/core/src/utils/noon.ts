@@ -17,7 +17,7 @@ import { readMoment } from "src/utils/internal/readMoment";
 import { readVisit } from "src/utils/internal/readVisit";
 import { refuse } from "src/utils/internal/refuse";
 import { toDay } from "src/utils/internal/toDay";
-import { is } from "src/utils/is";
+import * as is from "src/utils/is";
 
 /**
  * One place: what day it is there, when it is a time there, whether it is quiet, and whether somebody missed a day.

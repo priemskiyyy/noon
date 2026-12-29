@@ -724,7 +724,7 @@ export const mutants = [
   {
     name: "a weekday is any text",
     file: `${utils}/is.ts`,
-    before: "WEEKDAYS.some((weekday) => weekday === value)",
+    before: "WEEKDAYS.some((name) => name === value)",
     after: 'typeof value === "string"',
   },
   {
