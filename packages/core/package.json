@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/noon",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A person's day: what day it is there, when it is 9:00, whether it is quiet and until when, and whether a day was missed.",
   "type": "module",
   "license": "MIT",
