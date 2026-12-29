@@ -25,8 +25,8 @@ import { packages, workspace } from "./packages.mjs";
 const [wanted = ""] = process.argv.slice(2);
 // One for each run, or the second would delete what the first one works in.
 const folder = path.join(workspace, ".artifacts", `mutation-${process.pid}`);
-// Which test noticed a bug the last time. It is only asked first, and has to notice it again.
-const memory = path.join(workspace, ".artifacts/noticed.json");
+// Which test noticed a bug the last time. It is only asked first, and has to notice it again. When it does not, all of them run, which takes many times as long.
+const memory = path.join(workspace, "scripts/noticed.json");
 
 const noticed = existsSync(memory)
   ? JSON.parse(readFileSync(memory, "utf8"))
@@ -212,7 +212,7 @@ const queue = mutants.filter(({ name }) => name.includes(wanted));
 const total = queue.length;
 const failures = [];
 
-const note = ({ name, file }, { status, by, output = "" }) => {
+const note = ({ name, file, isAboutTypes }, { status, by, output = "" }) => {
   if (status !== "noticed") {
     failures.push(
       `${status}  ${name} (${file}, NOON_SEED=${NOON_SEED})\n${output}`,
@@ -221,7 +221,11 @@ const note = ({ name, file }, { status, by, output = "" }) => {
     return;
   }
 
-  noticed[name] = by;
+  // The contracts are always asked about these.
+  if (isAboutTypes !== true) {
+    noticed[name] = by;
+  }
+
   console.log(`noticed  ${name}\n         by ${by}`);
 };
 
@@ -259,7 +263,7 @@ await Promise.all(
   ),
 );
 rmSync(folder, { recursive: true, force: true });
-writeFileSync(memory, JSON.stringify(noticed, null, 2));
+writeFileSync(memory, `${JSON.stringify(noticed, null, 2)}\n`);
 
 if (failures.length > 0 || total === 0) {
   console.error(failures.join("\n") || `No bug is named "${wanted}".`);
