@@ -1,7 +1,7 @@
 import type { Reading } from "src/types/Reading";
 import { refuse } from "src/utils/internal/refuse";
 import { toDay } from "src/utils/internal/toDay";
-import { is } from "src/utils/is";
+import * as is from "src/utils/is";
 
 /** The number of a wall as somebody reads it, without the seconds. */
 export const readWall = (wall: number): Reading => {

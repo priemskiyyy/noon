@@ -87,13 +87,14 @@ const measure = async (code) => {
 // A little more than it is today, so that nobody makes it heavy without noticing.
 const SIZES = {
   everything: {
-    code: 'export { days, is, ms, noon } from "@priemskiyyy/noon";',
+    code: 'import { days, is, ms, noon } from "@priemskiyyy/noon";\nexport const all = [days, ms, noon, is.clock, is.day, is.duration, is.weekday, is.zone];',
     limit: 1_949,
   },
   ms: { code: 'export { ms } from "@priemskiyyy/noon";', limit: 400 },
-  "ms and is": {
-    code: 'export { is, ms } from "@priemskiyyy/noon";',
-    limit: 949,
+  // One check, as a library takes it. When `is` becomes one object, all of them are in here.
+  "ms and is.duration": {
+    code: 'import { is, ms } from "@priemskiyyy/noon";\nexport const read = (value) => (is.duration(value) ? ms(value) : null);',
+    limit: 400,
   },
 };
 

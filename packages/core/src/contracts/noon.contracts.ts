@@ -171,3 +171,6 @@ noon("Europe/Berlin", { now: () => new Date() });
 
 // @ts-expect-error the result of a check is no zone
 noon(is.zone(text));
+
+// @ts-expect-error nobody replaces a check for everybody else
+is.weekday = () => true;

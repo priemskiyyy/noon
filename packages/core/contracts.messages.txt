@@ -68,6 +68,8 @@ src/contracts/noon.contracts.ts
   the result of a check is no zone
     TS2769 No overload matches this call.
       Argument of type 'boolean' is not assignable to parameter of type 'string'.
+  nobody replaces a check for everybody else
+    TS2540 Cannot assign to 'weekday' because it is a read-only property.
 src/contracts/testing.contracts.ts
   no such question
     TS2353 Object literal may only specify known properties, and 'tomorrow' does not exist in type 'Yours<unknown>'.
