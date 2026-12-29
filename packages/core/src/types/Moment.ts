@@ -3,7 +3,7 @@
  *
  * @example
  * ```ts
- * const isPast = (moment: Moment) => new Date(moment).getTime() < Date.now();
+ * type Reminder = { text: string; at: Moment };
  * ```
  */
 export type Moment = Date | number;
