@@ -15,3 +15,8 @@ allowBuilds:
   esbuild: true
   sharp: false
   workerd: true
+
+# Known holes in what the examples and the tools bring along.
+overrides:
+  miniflare>ws: ^8.23.4
+  vitepress>vite: 6.4.6
